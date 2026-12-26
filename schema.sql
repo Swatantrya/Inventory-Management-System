@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS products (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ name VARCHAR(100) NOT NULL,
+ category VARCHAR(50) NOT NULL,
+ price DECIMAL(10,2) NOT NULL CHECK(price >= 0),
+ quantity INT NOT NULL CHECK(quantity >= 0)
+);
+CREATE TABLE IF NOT EXISTS movements (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ product_id INT NOT NULL,
+ item_name VARCHAR(100) NOT NULL,
+ kind VARCHAR(10) NOT NULL,
+ units INT NOT NULL CHECK(units > 0),
+ unit_price DECIMAL(10,2) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(product_id) REFERENCES products(id)
+);
